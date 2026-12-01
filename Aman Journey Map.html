@@ -1,0 +1,339 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Aman Journey Map</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: a worked Part 3 answer. Persona and channel first, then the Step 1 journey map (phases across, layers down), the messy-middle loop overlay, and the Step 2 analysis tables. Same visual family as the MASDA guide. */
+:root{
+  --bg:#f5f3ef; --surface:#ffffff; --ink:#1f1d1a; --muted:#67625a; --line:#ddd7cd; --chip:#ece7de; --sand:#efe6d6;
+  --accent:#6b5a3e; --accent-ink:#fff;
+  --B:#2d6cb0; --P:#7b52ab; --C:#2f8a5a; --S:#c06a1e;
+  --explore:#2f6db5; --evaluate:#b4462f;
+  --good:#2f7a52; --mid:#9a6a10; --weak:#a6492e;
+  --display:"Cormorant Garamond",Georgia,serif; --body:"Inter","Segoe UI",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#151412; --surface:#1e1c19; --ink:#ece7df; --muted:#a9a296; --line:#35312b; --chip:#2a2723; --sand:#2b261e;
+  --accent:#d2b98c; --accent-ink:#151412;
+  --B:#7fb1e8; --P:#b597dd; --C:#7fcf9f; --S:#eba46a; --explore:#7fb0ea; --evaluate:#ef8e78;
+  --good:#78c99b; --mid:#e8c06a; --weak:#ee927a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#151412; --surface:#1e1c19; --ink:#ece7df; --muted:#a9a296; --line:#35312b; --chip:#2a2723; --sand:#2b261e;
+  --accent:#d2b98c; --accent-ink:#151412;
+  --B:#7fb1e8; --P:#b597dd; --C:#7fcf9f; --S:#eba46a; --explore:#7fb0ea; --evaluate:#ef8e78;
+  --good:#78c99b; --mid:#e8c06a; --weak:#ee927a; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15.5px;line-height:1.6}
+.wrap{max-width:1220px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:36px 80px;display:grid;gap:36px}
+h1,h2,h3{font-family:var(--display);font-weight:600;margin:0;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(2.2rem,5vw,3.3rem)} h2{font-size:1.85rem} h3{font-size:1.3rem}
+p{margin:0}
+.eyebrow{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--accent)}
+.lede{color:var(--muted);max-width:72ch;font-size:1.05rem}
+.note{font-size:.85rem;color:var(--muted)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+.brief{background:var(--sand);border-radius:14px;padding:20px;display:grid;gap:10px}
+ul.clean{margin:0;padding-left:1.15em;display:grid;gap:6px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.grid2>*{min-width:0}
+.persona{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+@media (max-width:820px){.persona{grid-template-columns:1fr}}
+.persona dl{margin:0;display:grid;gap:8px}
+.persona dt{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.persona dd{margin:0}
+.quote{font-family:var(--display);font-size:1.35rem;font-style:italic;border-left:3px solid var(--accent);padding-left:14px}
+.lab{font-size:.68rem;font-weight:600;padding:1px 6px;border-radius:5px;background:var(--sand);color:var(--accent);white-space:nowrap;letter-spacing:.02em}
+/* journey map */
+.mapwrap{overflow-x:auto;border-radius:14px}
+.map{display:grid;grid-template-columns:150px repeat(3,minmax(240px,1fr));gap:8px;min-width:920px}
+.mh{font-family:var(--display);font-size:1.25rem;font-weight:600;padding:12px 14px;border-radius:10px;background:var(--surface);border:1px solid var(--line)}
+.mh small{display:block;font-family:var(--body);font-size:.75rem;color:var(--muted);font-weight:500}
+.mh.during{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.mh.during small{color:var(--accent-ink);opacity:.85}
+.rl{font-size:.74rem;letter-spacing:.07em;text-transform:uppercase;font-weight:600;color:var(--muted);padding:12px 6px}
+.mc{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px;display:grid;gap:8px;align-content:start;font-size:.88rem}
+.mc.during{border-color:var(--accent)}
+.mc ul{margin:0;padding-left:1.05em;display:grid;gap:4px}
+.need{color:var(--muted);font-style:italic}
+.tp{display:flex;gap:6px;align-items:flex-start;padding:6px 8px;border-radius:8px;background:var(--chip);transition:opacity .2s}
+.tp.dim{opacity:.25}
+.own{font-family:var(--mono);font-size:.68rem;font-weight:600;padding:1px 5px;border-radius:4px;color:#fff;flex:none;margin-top:2px}
+.own.B{background:var(--B)} .own.P{background:var(--P)} .own.C{background:var(--C)} .own.S{background:var(--S)}
+.mode{font-size:.66rem;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 4px;margin-left:auto;flex:none}
+.arrow{display:flex;gap:6px;align-items:center;font-size:.85rem;padding:6px 8px;border-radius:8px;border:1px dashed var(--line)}
+.arrow b{font-family:var(--mono);font-size:.8rem}
+.stagechips{display:flex;gap:5px;flex-wrap:wrap}
+.st{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:12px;border:1.5px solid var(--ink);font-family:var(--mono);font-size:.75rem;padding:0 6px}
+.st.weak{border-style:dashed;color:var(--muted);border-color:var(--muted)}
+.filters{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.filters button{font:inherit;font-size:.82rem;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:5px 11px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.filters button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* loop */
+.loopfig svg{width:100%;height:auto;display:block}
+/* tables */
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.eff{font-weight:600;white-space:nowrap}
+.eff.s{color:var(--good)} .eff.m{color:var(--mid)} .eff.w{color:var(--weak)}
+.ctrl{font-size:.75rem;font-weight:600;padding:2px 7px;border-radius:5px;white-space:nowrap}
+.ctrl.d{background:var(--B);color:#fff} .ctrl.i{background:var(--S);color:#fff}
+.dep{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.dep>*{min-width:0}
+.dep .panel{display:grid;gap:8px}
+.dep .k{font-family:var(--display);font-size:1.5rem;color:var(--accent)}
+.formula{font-family:var(--mono);font-size:.85rem;background:var(--chip);border-radius:10px;padding:12px;overflow-x:auto}
+.check{display:grid;gap:8px}
+.check li{list-style:none;display:flex;gap:10px}
+.check li::before{content:"✓";color:var(--good);font-weight:700}
+.check{padding:0;margin:0}
+.src a{color:var(--accent)}
+@media (prefers-reduced-motion:reduce){.tp{transition:none}}
+</style>
+
+<div class="wrap">
+
+<header style="display:grid;gap:14px">
+  <span class="eyebrow">Assignment 2 · Section 3 · Worked example</span>
+  <h1>The current customer journey around one channel</h1>
+  <p class="lede">A complete example of Section 3 using Aman, with Instagram as the allocated channel. It shows what a strong answer looks like: a clear visual map, a stage-by-stage analysis, honest evidence, and conclusions that matter to the client. Use the structure, not the content: your client is Volvo.</p>
+</header>
+
+<section class="brief">
+  <span class="eyebrow">What Section 3 asks</span>
+  <div class="grid2">
+    <div><h3>Step 1: Map the journey</h3><ul class="clean"><li>Three phases around your channel: before, during, after.</li><li>For each phase: key actions and needs; digital and offline touchpoints classified as brand-, partner-, customer-owned or social/external; entry and exit points.</li><li>A visual map: phases across the top, layers down the side.</li></ul></div>
+    <div><h3>Step 2: Analyse the channel's role</h3><ul class="clean"><li>Which of the five decision stages the channel supports in each phase, and how well it moves people to the next stage.</li><li>Where the journey departs from the linear model.</li><li>Pain points, barriers and drop-offs at each stage and handoff, with opportunities; what the brand controls versus influences.</li><li>Evidence for each stage; a conclusion on the channel's contribution to the whole journey.</li></ul></div>
+  </div>
+</section>
+
+<!-- PERSONA -->
+<section class="panel persona">
+  <div style="display:grid;gap:12px">
+    <span class="eyebrow">Selected sub-segment (from Section 2): Restorative retreaters</span>
+    <h2>Mai Anh, 46</h2>
+    <p class="quote">"I don't need another holiday. I need four days where nobody can find me."</p>
+    <p class="note">An illustrative persona built from the segment profile. In your report, every trait should trace back to your Section 2 evidence.</p>
+  </div>
+  <dl>
+    <div><dt>Who</dt><dd>Founder of a logistics company in Ho Chi Minh City; married, two teenage children; travels abroad several times a year.</dd></div>
+    <div><dt>Trigger</dt><dd>Exhausted after a year of expansion; her doctor has told her to rest.</dd></div>
+    <div><dt>Wants</dt><dd>Silence, privacy, sleep, a wellness programme designed for her, no planning effort.</dd></div>
+    <div><dt>Digital habits</dt><dd>Instagram daily, mainly in the evening; saves travel posts; asks trusted friends and her private banker's concierge before booking.</dd></div>
+    <div><dt>Allocated channel</dt><dd><b>Instagram:</b> Aman's own profile and Amanoi content, plus posts by guests, creators and travel media that tag the resort. Amanoi is Aman's resort near Vĩnh Hy Bay in Núi Chúa National Park, on Vietnam's south-central coast.</dd></div>
+  </dl>
+</section>
+
+<!-- STEP 1 MAP -->
+<section style="display:grid;gap:14px">
+  <div style="display:grid;gap:6px">
+    <span class="eyebrow">Step 1</span>
+    <h2>Before, during and after Instagram</h2>
+    <p class="lede">Phases across the top, layers down the side, as the brief asks. Filter by touchpoint owner to see at a glance what Aman controls directly and what it can only influence.</p>
+  </div>
+  <div class="filters" role="group" aria-label="Highlight touchpoints by owner">
+    <span class="note">Highlight:</span>
+    <button type="button" data-own="all" aria-pressed="true">All</button>
+    <button type="button" data-own="B" aria-pressed="false"><span class="own B">B</span>Brand-owned</button>
+    <button type="button" data-own="P" aria-pressed="false"><span class="own P">P</span>Partner-owned</button>
+    <button type="button" data-own="C" aria-pressed="false"><span class="own C">C</span>Customer-owned</button>
+    <button type="button" data-own="S" aria-pressed="false"><span class="own S">S</span>Social / external</button>
+    <span class="note">D = digital, O = offline</span>
+  </div>
+  <div class="mapwrap"><div class="map" id="map"></div></div>
+  <p class="note">Detailed versions of the map, with every touchpoint and source, would go in the appendix. Labels: <span class="lab">observed</span> seen directly, <span class="lab">inferred</span> reasoned from evidence, <span class="lab">assumed</span> to be tested.</p>
+</section>
+
+<!-- LOOP -->
+<section class="panel" style="display:grid;gap:16px">
+  <div style="display:grid;gap:6px">
+    <span class="eyebrow">Going beyond the linear model</span>
+    <h2>Where Instagram sits in Google's messy middle</h2>
+    <p class="lede">The five stages describe what Mai Anh does; the messy middle shows how she really moves: looping between exploring and evaluating before she buys, with her stay feeding back into what other people see.</p>
+  </div>
+  <figure class="loopfig" style="margin:0">
+    <svg viewBox="0 0 900 360" role="img" aria-labelledby="lt">
+      <title id="lt">Mai Anh's journey on the messy middle loop. Trigger: burnout and a friend's recommendation. Exploration on Instagram and Google; evaluation through tagged posts, direct messages, the website and her concierge. Purchase through Aman reservations. Her stay and posts feed back into exposure on Instagram.</title>
+      <rect x="10" y="10" width="880" height="270" rx="22" fill="none" stroke="var(--line)" stroke-dasharray="6 6"/>
+      <text x="450" y="34" text-anchor="middle" font-size="12" fill="var(--muted)" font-family="Inter, sans-serif">EXPOSURE: magazine features, friends' stories, guests' tagged posts, Aman's feed</text>
+      <path d="M450 150 C 390 60, 230 60, 230 150 C 230 240, 390 240, 450 150" fill="none" stroke="var(--explore)" stroke-width="6"/>
+      <path d="M450 150 C 510 60, 670 60, 670 150 C 670 240, 510 240, 450 150" fill="none" stroke="var(--evaluate)" stroke-width="6"/>
+      <rect x="318" y="66" width="122" height="22" rx="11" fill="var(--accent)"/>
+      <text x="379" y="81" text-anchor="middle" font-size="11" font-weight="600" fill="var(--accent-ink)" font-family="Inter, sans-serif">Instagram strongest</text>
+      <text x="325" y="146" text-anchor="middle" font-size="17" font-weight="700" fill="var(--explore)" font-family="Inter, sans-serif">Exploration</text>
+      <text x="325" y="166" text-anchor="middle" font-size="11.5" fill="var(--muted)" font-family="Inter, sans-serif">Reels, villas, spa, bay</text>
+      <text x="325" y="182" text-anchor="middle" font-size="11.5" fill="var(--muted)" font-family="Inter, sans-serif">also sees rival resorts</text>
+      <text x="575" y="146" text-anchor="middle" font-size="17" font-weight="700" fill="var(--evaluate)" font-family="Inter, sans-serif">Evaluation</text>
+      <text x="575" y="166" text-anchor="middle" font-size="11.5" fill="var(--muted)" font-family="Inter, sans-serif">tagged posts, DM answers,</text>
+      <text x="575" y="182" text-anchor="middle" font-size="11.5" fill="var(--muted)" font-family="Inter, sans-serif">website, concierge advice</text>
+      <text x="40" y="140" font-size="13" font-weight="700" fill="var(--ink)" font-family="Inter, sans-serif">Trigger</text>
+      <text x="40" y="158" font-size="11" fill="var(--muted)" font-family="Inter, sans-serif">burnout +</text>
+      <text x="40" y="172" font-size="11" fill="var(--muted)" font-family="Inter, sans-serif">friend's tip</text>
+      <path d="M130 150 L222 150" stroke="var(--ink)" stroke-width="2" marker-end="url(#a1)"/>
+      <path d="M676 150 L768 150" stroke="var(--ink)" stroke-width="2" marker-end="url(#a1)"/>
+      <text x="776" y="140" font-size="13" font-weight="700" fill="var(--ink)" font-family="Inter, sans-serif">Purchase</text>
+      <text x="776" y="158" font-size="11" fill="var(--muted)" font-family="Inter, sans-serif">via reservations,</text>
+      <text x="776" y="172" font-size="11" fill="var(--muted)" font-family="Inter, sans-serif">off Instagram</text>
+      <path d="M830 185 C 830 330, 70 330, 70 190" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#a2)"/>
+      <rect x="300" y="300" width="300" height="26" rx="13" fill="var(--accent)"/>
+      <text x="450" y="318" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--accent-ink)" font-family="Inter, sans-serif">Experience: her stay and Stories feed others' exposure</text>
+      <defs>
+        <marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="var(--ink)"/></marker>
+        <marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="var(--accent)"/></marker>
+      </defs>
+    </svg>
+  </figure>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Bias (Google, 2020)</th><th>How it shows up on Amanoi's Instagram</th><th>Who controls it</th></tr></thead>
+    <tbody>
+      <tr><td>Social proof</td><td>Guests' tagged posts and Stories show real stays, which Mai Anh trusts more than Aman's own photos</td><td><span class="ctrl i">Influence</span></td></tr>
+      <tr><td>Authority bias</td><td>Travel media and wellness experts featuring or tagging Amanoi</td><td><span class="ctrl i">Influence</span></td></tr>
+      <tr><td>Category heuristics</td><td>Story highlights that summarise the essentials: private villa, pool, length of wellness programme</td><td><span class="ctrl d">Direct</span></td></tr>
+      <tr><td>Power of now</td><td>How fast a DM gets a knowledgeable reply; a slow answer sends her back to exploring rivals</td><td><span class="ctrl d">Direct</span></td></tr>
+      <tr><td>Scarcity bias</td><td>Limited villa availability over Tết or peak season, if stated honestly</td><td><span class="ctrl d">Direct</span></td></tr>
+      <tr><td>Power of free</td><td>A complimentary treatment for longer wellness stays <span class="lab">illustrative</span></td><td><span class="ctrl d">Direct</span></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- STEP 2 -->
+<section style="display:grid;gap:18px">
+  <div style="display:grid;gap:6px">
+    <span class="eyebrow">Step 2</span>
+    <h2>The channel's role in the decision process</h2>
+    <p class="lede">Which stages Instagram supports in each phase, how well it moves Mai Anh to the next stage, and the evidence a student would use. Evidence entries in brackets show what to collect; they are not real figures.</p>
+  </div>
+  <div class="panel tablewrap" style="padding:8px 12px">
+    <table>
+      <thead><tr><th>Stage</th><th>Phase</th><th>What Instagram does</th><th>Moves her on?</th><th>Evidence to use</th></tr></thead>
+      <tbody>
+        <tr><td><b>1</b> Need recognition</td><td>Before</td><td>The need starts offline (burnout, doctor, a friend). Instagram reinforces it: Reels of silence and space turn "I'm tired" into "I need this place".</td><td><span class="eff m">Partly</span></td><td>Reach and Reels views in native analytics; comments such as "I need this" from social listening [count]</td></tr>
+        <tr><td><b>2</b> Information search</td><td>During</td><td>Strong for atmosphere: villas, spa, the bay. Weak for facts: programme content, length, prices, availability.</td><td><span class="eff s">Strong</span> for feel, <span class="eff w">weak</span> for facts</td><td>Saves per post; content audit of the last 30 posts [share showing wellness programmes]; questions repeated in comments</td></tr>
+        <tr><td><b>3</b> Evaluation</td><td>During, after</td><td>Guests' tagged posts give social proof; DM answers settle questions. Price and programme comparison happens on the website and with her concierge.</td><td><span class="eff m">Partly</span></td><td>Sentiment of tagged posts; DM response time [hours]; Similarweb: social share of aman.com referral traffic [%]</td></tr>
+        <tr><td><b>4</b> Purchase decision</td><td>After</td><td>No booking on Instagram. She must hand off to the website, email or phone. Each handoff is a chance to drop out.</td><td><span class="eff w">Weak</span></td><td>Link-in-bio clicks versus enquiries (if client data is available); otherwise a reasoned inference <span class="lab">inferred</span></td></tr>
+        <tr><td><b>5</b> Post-purchase</td><td>After</td><td>Her Stories and tagged posts become exposure for others; Aman can reshare them (with permission). Little follow-up from Aman on Instagram itself.</td><td><span class="eff s">Strong</span> for advocacy</td><td>Volume of guest tags per month [count]; reviews on Tripadvisor and Google; repeat-guest data from CRM (client)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Where the journey departs from the linear model</h3>
+  <div class="dep">
+    <div class="panel"><span class="k">Repeated</span><p>Mai Anh loops: Instagram Reels, then the website, then back to guests' tagged posts to check the photos are real, then a DM, then her concierge. Exploration and evaluation repeat four or five times.</p><p class="note"><b>For Aman:</b> every return visit must answer a new question. Highlights should cover programmes, villas and practical details so she doesn't need to leave to find them.</p></div>
+    <div class="panel"><span class="k">Compressed</span><p>A Reel showing Tết availability, plus a fast and knowledgeable DM reply, can take her from need to booking intent in one evening, compressing stages 2 to 4.</p><p class="note"><b>For Aman:</b> response speed and the reservation handoff decide whether that moment turns into a booking.</p></div>
+    <div class="panel"><span class="k">Skipped</span><p>A returning guest skips search and evaluation entirely: she sees a Story, remembers her last stay, and emails reservations. This is McKinsey's loyalty loop.</p><p class="note"><b>For Aman:</b> without a points programme, Instagram helps keep past guests emotionally connected, so content for returners matters too.</p></div>
+  </div>
+
+  <h3>Pain points, drop-offs and opportunities</h3>
+  <div class="panel tablewrap" style="padding:8px 12px">
+    <table>
+      <thead><tr><th>Where</th><th>Pain point or barrier</th><th>Control</th><th>Opportunity</th></tr></thead>
+      <tbody>
+        <tr><td>Handoff: Google or friend → Instagram</td><td>Amanoi content is hard to find within a feed covering 36 properties <span class="lab">inferred</span></td><td><span class="ctrl d">Direct</span></td><td>Amanoi highlight, location tag and consistent hashtag; a Vietnamese-language caption line for local guests</td></tr>
+        <tr><td>Stage 2 (during)</td><td>Beautiful images but no programme details or price guidance, so she leaves to find facts</td><td><span class="ctrl d">Direct</span></td><td>Highlights explaining wellness programmes, length and what is included; "starting from" guidance or "ask for rates" prompt</td></tr>
+        <tr><td>Stage 3 (during)</td><td>A slow or generic DM reply sends her back to exploring rival resorts</td><td><span class="ctrl d">Direct</span></td><td>Set a reply-time target; a reservations specialist answers wellness questions in DMs</td></tr>
+        <tr><td>Stage 3 (during)</td><td>A tagged post showing a busy pool or a negative comment undermines "private and peaceful"</td><td><span class="ctrl i">Influence</span></td><td>Social listening; respond publicly and kindly; reshare guest content that shows true privacy</td></tr>
+        <tr><td>Handoff: Instagram → website</td><td>Link in bio leads to a general page, not Amanoi's wellness programme, so she has to search again</td><td><span class="ctrl d">Direct</span></td><td>Campaign-specific links that land on the exact programme page; track clicks</td></tr>
+        <tr><td>Stage 4 (after)</td><td>Booking needs email or phone; enquiries passed between teams lose context</td><td><span class="ctrl d">Direct</span></td><td>Pass the DM history to reservations; offer a direct line to one named person</td></tr>
+        <tr><td>Stage 4 (after)</td><td>Her concierge or travel advisor may recommend a competitor</td><td><span class="ctrl i">Influence</span></td><td>Brief advisors and bank concierge partners on Amanoi's wellness offer</td></tr>
+        <tr><td>Stage 5 (after)</td><td>After the stay, the relationship goes quiet on Instagram</td><td><span class="ctrl d">Direct</span></td><td>Ask permission to reshare her Stories; seasonal content for past guests; a personal message on her return date</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- EVIDENCE -->
+<section class="grid2">
+  <div class="panel" style="display:grid;gap:10px">
+    <h2>Building the evidence</h2>
+    <p>The brief expects evidence at each stage. Without access to the client's accounts, combine public tools, secondary data and transparent inference.</p>
+    <ul class="clean">
+      <li><b>Similarweb / Semrush (free versions):</b> share of website traffic from social media, which social networks send visitors, and branded searches such as "Amanoi".</li>
+      <li><b>Public channel audit:</b> count the last 30 posts by format and topic, posting frequency, and how many answer practical questions.</li>
+      <li><b>Engagement rate:</b> calculate it for a sample of posts (formula below) and compare with a competitor.</li>
+      <li><b>Social listening by hand:</b> read comments and tagged posts; code them as positive, negative or question.</li>
+      <li><b>Reviews:</b> Tripadvisor and Google reviews for the post-purchase stage.</li>
+      <li><b>Secondary data:</b> industry reports such as Virtuoso's Luxe Report or Google's messy middle research.</li>
+    </ul>
+    <div class="formula">Engagement rate per post = (likes + comments + saves + shares) ÷ followers × 100<br>Use only the metrics you can see publicly, and say which you used.</div>
+  </div>
+  <div class="panel" style="display:grid;gap:10px">
+    <h2>Writing evidence clearly</h2>
+    <p class="note">Each claim names its source and its status. Brackets mark figures you would collect.</p>
+    <ul class="clean">
+      <li><span class="lab">observed</span> "Of Amanoi's last 30 posts, [x] show villas or scenery and [y] explain a wellness programme (content audit, 20 November 2026)."</li>
+      <li><span class="lab">observed</span> "Similarweb estimates social media sends [x]% of aman.com's desktop traffic, most of it from Instagram (Similarweb, October 2026)."</li>
+      <li><span class="lab">inferred</span> "Because most practical questions appear in comments rather than being answered in highlights, guests probably leave Instagram to find programme details."</li>
+      <li><span class="lab">assumed</span> "Concierge services at private banks influence where wealthy Vietnamese clients book; to be tested with two interviews."</li>
+    </ul>
+  </div>
+</section>
+
+<!-- CONCLUSION -->
+<section class="panel" style="display:grid;gap:12px">
+  <span class="eyebrow">Conclude</span>
+  <h2>How managing Instagram contributes to the whole journey</h2>
+  <p>Instagram rarely closes Amanoi bookings, so judging it on direct sales would undervalue it. Its contribution runs across the journey. Before, it amplifies the need that starts offline and gives friends' recommendations a place to land. During, it wins the exploration half of the loop and, through guests' tagged posts, much of the evaluation. After, it turns satisfied guests into exposure for the next Mai Anh, and keeps past guests connected in the absence of a points programme.</p>
+  <p>The weak points are the handoffs: missing practical information, slow DM replies, and links that don't land on the right page. These are all touchpoints Aman controls directly, so the fastest gains come from fixing them, while managing what it can only influence through social listening and partner briefings. Suggested measures across the journey: saves and shares (exploration), DM reply time and sentiment (evaluation), link clicks and assisted enquiries (conversion), guest tags and reviews (satisfaction and advocacy).</p>
+</section>
+
+<section class="panel" style="display:grid;gap:12px">
+  <h2>Checklist for a strong answer</h2>
+  <ul class="check">
+    <li>The map follows the brief exactly: three phases across, required layers down, with owners and entry and exit points.</li>
+    <li>Every stage has a judgement on how well the channel moves the customer on, not just a description.</li>
+    <li>The analysis goes beyond the linear model: repeated, compressed and skipped stages, linked to the messy middle loop and the six biases.</li>
+    <li>Pain points are located at stages and at handoffs, each with an owner and an opportunity.</li>
+    <li>Evidence is specific, dated and labelled observed, inferred or assumed.</li>
+    <li>The conclusion explains the channel's value across the whole journey and suggests how to measure it.</li>
+  </ul>
+</section>
+
+<p class="src note">Sources: Lemon, K.N. and Verhoef, P.C. (2016) "Understanding customer experience throughout the customer journey", <i>Journal of Marketing</i>; <a href="https://business.google.com/uk/think/consumer-insights/navigating-purchase-behavior-and-decision-making/" target="_blank" rel="noopener">Google: the messy middle (2020)</a>; <a href="https://www.aman.com/about-us" target="_blank" rel="noopener">Aman: The Aman Story</a>; <a href="https://umbrex.com/resources/global-hotel-brand-guide/aman/" target="_blank" rel="noopener">Umbrex: Aman brand guide</a>; <a href="https://static.virtuoso.com/division-marketing/PR/2025_Luxe_Report/2025%20Luxe%20Report_Global.pdf" target="_blank" rel="noopener">Virtuoso 2025 Luxe Report</a>. The persona, journey details and pain points are an illustrative worked example, not findings about Aman's actual performance.</p>
+
+</div>
+
+<script>
+const PH=[
+ {id:"before",title:"Before",sub:"Pre-channel"},
+ {id:"during",title:"During",sub:"On Instagram"},
+ {id:"after",title:"After",sub:"Post-channel"}];
+const LAYERS={
+ actions:{label:"Actions and needs",
+  before:{a:["Feels exhausted; her doctor tells her to rest","A friend mentions a stay at Amanoi","Searches Google for a private wellness retreat in Vietnam","Reads a travel magazine feature on luxury retreats"],n:"Needs: rest, privacy, confidence the place is right without effort"},
+  during:{a:["Searches for Amanoi and browses the grid and Reels","Opens guests' tagged posts to see unfiltered photos","Saves posts and shares one with her husband","Sends a DM about wellness programmes and Tết availability"],n:"Needs: to picture the stay, check it is truly quiet, learn what a programme includes"},
+  after:{a:["Opens the website to check programmes and rates","Compares with another luxury wellness resort in Vietnam","Asks her private bank's concierge for advice","Books through reservations, completes a pre-arrival form, stays","Posts a Story and tags Amanoi"],n:"Needs: clear price and availability, an easy booking, personal recognition"}},
+ tps:{label:"Touchpoints",
+  before:[["S","O","Friend's recommendation"],["S","D","Google search results"],["S","D","Travel magazine feature"],["C","O","Her own decision to take time off"]],
+  during:[["B","D","Aman and Amanoi posts, Reels and highlights"],["S","D","Guests' tagged posts and comments"],["P","D","Creator or media collaboration posts"],["B","D","DM replies from the reservations team"],["C","D","Saving and sharing posts"]],
+  after:[["B","D","Aman website, programme pages"],["B","O","Reservations by email and phone"],["P","O","Private bank concierge or travel advisor"],["C","O","Choosing dates and how to pay"],["B","O","The stay: villa, spa therapists, staff"],["S","D","Tripadvisor and Google reviews"]]},
+ arrows:{label:"Entry and exit points",
+  before:[["in","Magazine article link → Instagram"],["in","Friend's tag or Story → Amanoi profile"],["in","Google result → Instagram profile"]],
+  during:[["out","Link in bio → aman.com"],["out","DM → reservations email or phone"],["out","Share → husband via Zalo"]],
+  after:[["out","Her Story with Amanoi tag → back into Instagram as exposure for others"]]},
+ stages:{label:"Decision stages supported",
+  before:[[1,""],[2,"weak"]],
+  during:[[2,""],[3,""],[1,"weak"]],
+  after:[[3,""],[4,""],[5,""]]}
+};
+function render(){
+  const m=document.getElementById("map");
+  let h=`<div></div>`+PH.map(p=>`<div class="mh ${p.id==="during"?"during":""}">${p.title}<small>${p.sub}</small></div>`).join("");
+  h+=`<div class="rl">${LAYERS.actions.label}</div>`+PH.map(p=>{const c=LAYERS.actions[p.id];return `<div class="mc ${p.id==="during"?"during":""}"><ul>${c.a.map(x=>`<li>${x}</li>`).join("")}</ul><p class="need">${c.n}</p></div>`}).join("");
+  h+=`<div class="rl">${LAYERS.tps.label}</div>`+PH.map(p=>`<div class="mc ${p.id==="during"?"during":""}">${LAYERS.tps[p.id].map(([o,d,t])=>`<div class="tp" data-o="${o}"><span class="own ${o}">${o}</span><span>${t}</span><span class="mode">${d}</span></div>`).join("")}</div>`).join("");
+  h+=`<div class="rl">${LAYERS.arrows.label}</div>`+PH.map(p=>`<div class="mc ${p.id==="during"?"during":""}">${LAYERS.arrows[p.id].map(([dir,t])=>`<div class="arrow"><b>${dir==="in"?"IN →":"→ OUT"}</b><span>${t}</span></div>`).join("")}</div>`).join("");
+  h+=`<div class="rl">${LAYERS.stages.label}</div>`+PH.map(p=>`<div class="mc ${p.id==="during"?"during":""}"><div class="stagechips">${LAYERS.stages[p.id].map(([s,w])=>`<span class="st ${w}" title="${["Need recognition","Information search","Evaluation of alternatives","Purchase decision","Post-purchase behaviour"][s-1]}${w?" (weak support)":""}">${s}</span>`).join("")}</div><p class="note">${p.id==="before"?"Need starts offline; search begins on Google":p.id==="during"?"Strong for search and evaluation; reinforces the need":"Evaluation finishes, purchase and stay happen off Instagram"}</p></div>`).join("");
+  m.innerHTML=h;
+}
+render();
+document.querySelector(".filters").addEventListener("click",e=>{
+  const b=e.target.closest("[data-own]");if(!b)return;
+  document.querySelectorAll(".filters [data-own]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+  const o=b.dataset.own;
+  document.querySelectorAll(".tp").forEach(t=>t.classList.toggle("dim",o!=="all"&&t.dataset.o!==o));
+});
+</script>
+
+</body></html>
